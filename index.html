@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Recipe Book</title>
+
+<style>
+:root {
+  --brown: #6b2d16;
+  --orange: #e69a35;
+  --cream: #fff8ef;
+  --paper: #fffdf9;
+  --ink: #30231d;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Georgia, serif;
+  line-height: 1.7;
+}
+
+header {
+  background: var(--brown);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+header h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin: 0;
+}
+
+header p {
+  color: #ffe0b2;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #4f2112;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--orange);
+}
+
+.container {
+  width: min(950px, 92%);
+  margin: auto;
+}
+
+section {
+  padding: 30px 0;
+}
+
+h2 {
+  text-align: center;
+  color: var(--brown);
+  margin-bottom: 22px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+}
+
+.chef {
+  background: var(--paper);
+  border: 1px solid #ead8c5;
+  border-radius: 14px;
+  padding: 25px;
+  margin: 20px auto;
+}
+
+.chef h3 {
+  color: var(--brown);
+}
+
+.chef a {
+  color: var(--brown);
+  font-weight: bold;
+}
+
+.filters {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.filters button {
+  background: var(--brown);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  margin: 5px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+.filters button:hover,
+.filters button.active {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.recipe {
+  background: var(--paper);
+  border: 1px solid #ead8c5;
+  border-radius: 14px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 4px 12px #6b2d1610;
+}
+
+.recipe h3 {
+  color: var(--brown);
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 10px;
+}
+
+.recipe h4 {
+  color: #a45b22;
+  margin-bottom: 5px;
+}
+
+.recipe li {
+  margin-bottom: 7px;
+}
+
+.time {
+  color: #8a5a35;
+  font-style: italic;
+}
+
+.email {
+  color: var(--brown);
+  font-weight: bold;
+}
+
+footer {
+  background: var(--brown);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: #ffe0b2;
+}
+
+@media(max-width: 600px) {
+  nav a {
+    display: inline-block;
+    margin: 5px 7px;
+  }
+
+  .recipe {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+  <h1>My Little Recipe Book</h1>
+  <p>A Collection of Korean and Italian Favorites</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About the Chef</a>
+  <a href="#recipes">All Recipes</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="container">
+
+<section>
+  <div class="intro">
+    <h2>Welcome to My Recipe Book!</h2>
+    <p>
+      Welcome to my recipe book! Explore my collection of comforting
+      Korean and Italian dishes. Each recipe includes its ingredients
+      and cooking instructions. These meals represent memories,
+      traditions, and my love for cooking.
+    </p>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About the Chef</h2>
+
+  <div class="chef">
+    <h3>Vincent Choi</h3>
+
+    <p>
+      Hi, I’m Vincent Choi. I grew up in Seoul, where most of my favorite
+      memories happened around my grandmother’s kitchen table—eating hot
+      bowls of kimchi jjigae and doenjang guk after school before I even
+      knew I wanted to cook.
+    </p>
+
+    <p>
+      Over the years, working in different kitchens eventually pulled me
+      away from home and into a chance I didn’t expect: joining the team
+      at Truffle Saigon in Ho Chi Minh City.
+    </p>
+
+    <p>
+      Between long shifts and learning how to blend different techniques,
+      I found myself holding onto two kinds of food—the Korean dishes I
+      grew up eating, and the Italian recipes I fell in love with along
+      the way. This recipe book is just my way of sharing the meals that
+      mean the most to me.
+    </p>
+
+    <h3 id="contact">Contact Info</h3>
+    <p>
+      Email:
+      <a href="mailto:vincechoi89@gmail.com">
+        vincechoi89@gmail.com
+      </a>
+    </p>
+  </div>
+</section>
+
+<section id="recipes">
+<h2>My Recipes</h2>
+
+<div class="filters">
+  <button class="active" onclick="filterRecipes('all',this)">All Recipes</button>
+  <button onclick="filterRecipes('korean',this)">Korean</button>
+  <button onclick="filterRecipes('italian',this)">Italian</button>
+</div>
+
+<!-- KOREAN RECIPES -->
+
+<article class="recipe" data-category="korean">
+<h3>1. Tteokbokki</h3>
+<p class="time">Broth: 15 minutes | Cooking: 10–15 minutes</p>
+
+<h4>Ingredients</h4>
+<ul>
+<li>1 pound cylinder-shaped rice cakes (tteok), fresh or frozen</li>
+<li>4 cups water</li>
+<li>7 large dried anchovies, heads and intestines removed</li>
+<li>1 piece dried kelp (6 x 8 inches)</li>
+<li>½ cup gochujang (Korean hot pepper paste)</li>
+<li>1 tablespoon gochugaru (Korean chili flakes)</li>
+<li>1 tablespoon sugar</li>
+<li>3 green onions, cut into 3-inch pieces</li>
+<li>2 hard-boiled eggs, shelled (optional)</li>
+<li>½ pound fish cakes (optional)</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Add water, dried anchovies, and dried kelp to a shallow pot or pan.</li>
+<li>Boil for 15 minutes over medium-high heat without the lid.</li>
+<li>Combine gochujang, gochugaru, and sugar in a small bowl.</li>
+<li>Remove the anchovies and kelp. Add the rice cakes, spicy mixture,
+green onions, and optional fish cakes and eggs.</li>
+<li>When it starts to boil, stir gently. Simmer for 10–15 minutes,
+stirring until the rice cakes soften and the sauce thickens. Add water
+if needed.</li>
+<li>Remove from heat and serve hot.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="korean">
+<h3>2. Donggeurangttaeng (Korean Meat Patties)</h3>
+<p class="time">Prep time: 15 minutes | Cook time: 15 minutes</p>
+
+<h4>Main Ingredients</h4>
+<ul>
+<li>250 g ground beef</li>
+<li>250 g ground pork</li>
+<li>70 g carrot, finely chopped</li>
+<li>100 g onion, finely chopped</li>
+<li>20 g green onion, green parts only, finely chopped</li>
+</ul>
+
+<h4>Seasoning</h4>
+<ul>
+<li>2 tablespoons minced garlic</li>
+<li>1 tablespoon oyster sauce</li>
+<li>1 tablespoon mirin</li>
+<li>½ tablespoon sesame oil</li>
+<li>½ tablespoon granulated sugar</li>
+<li>¼ teaspoon fine sea salt</li>
+<li>¼ teaspoon ground black pepper</li>
+</ul>
+
+<h4>Coating and Cooking</h4>
+<ul>
+<li>1 tablespoon Korean pancake mix (buchim garu)</li>
+<li>2 eggs, beaten</li>
+<li>Cooking oil, for pan-frying</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Mix the seasoning ingredients in a small bowl. Add the mixture
+to the beef and pork, then mix well.</li>
+<li>Add the carrot, onion, and green onion. Mix until evenly
+distributed. Add the Korean pancake mix and combine.</li>
+<li>Shape into small round patties, about 4 cm wide and 1.5 cm thick.</li>
+<li>Heat a lightly oiled frying pan over medium heat. Dip each
+patty in beaten egg, coating both sides.</li>
+<li>Cook for 2–3 minutes per side, until golden brown and cooked
+through. Work in batches if needed.</li>
+<li>Serve warm with Korean pancake dipping sauce or ketchup.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="korean">
+<h3>3. Korean Corn Dog</h3>
+<p class="time">Prep time: 15 minutes | Cook time: 15 minutes</p>
+
+<h4>Ingredients</h4>
+<ul>
+<li>1¾ cups (210 g) all-purpose flour</li>
+<li>2 tablespoons granulated sugar, plus more for sprinkling</li>
+<li>1 packet (¼ oz) instant yeast</li>
+<li>½ teaspoon kosher salt</li>
+<li>1 cup water</li>
+<li>Vegetable oil, for frying</li>
+<li>4 beef hot dogs</li>
+<li>4 cheese sticks (optional)</li>
+<li>1½ cups panko bread crumbs</li>
+<li>2 cups chopped frozen fries, crumbled ramen, or crushed cornflakes (optional)</li>
+<li>Ketchup and yellow mustard, for topping</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Whisk flour, sugar, yeast, and salt in a large bowl. Fold in
+water until a sticky, stiff batter forms. Cover and let rise in a
+warm place until doubled, about 1 hour.</li>
+<li>Heat frying oil in a deep pot to 325°F (163°C).</li>
+<li>Thread hot dogs onto skewers. For cheese dogs, add cheese
+pieces to the skewers as desired.</li>
+<li>Place panko and optional toppings on separate plates.</li>
+<li>Coat each hot dog in batter, then roll in the desired toppings
+and panko.</li>
+<li>Fry until golden brown, about 3–4 minutes. Drain on a
+paper-towel-lined plate.</li>
+<li>Sprinkle with sugar and serve with ketchup and mustard.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="korean">
+<h3>4. Cucumber Kimchi (Oi Kimchi)</h3>
+<p class="time">Prep time: 15 minutes | Pickling time: 20 minutes</p>
+
+<h4>Ingredients</h4>
+<ul>
+<li>3 cucumbers (about 450 g or 1 pound), rinsed</li>
+<li>1 tablespoon sea salt</li>
+<li>2 tablespoons gochugaru (Korean chili flakes)</li>
+<li>1 tablespoon minced garlic</li>
+<li>1 tablespoon grated red apple or Asian pear</li>
+<li>1 tablespoon honey or sugar</li>
+<li>½ tablespoon minced saeujeot (Korean salted shrimp)</li>
+<li>½ teaspoon Korean fish sauce</li>
+<li>½ teaspoon minced ginger</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Cut off both ends of each cucumber. Divide each into three
+pieces, then cut lengthwise into smaller pieces.</li>
+<li>Place cucumber pieces in a large bowl. Sprinkle with sea salt
+and gently mix. Set aside for 20 minutes.</li>
+<li>Gently brush off the salt and transfer the cucumbers to a
+clean bowl.</li>
+<li>Mix gochugaru, garlic, apple or pear, honey or sugar,
+salted shrimp, fish sauce, and ginger to make the kimchi sauce.</li>
+<li>Pour the sauce over the cucumbers and mix gently.</li>
+<li>Leave at room temperature for about 12–18 hours, then
+refrigerate. Serve chilled.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="korean">
+<h3>5. Bulgogi Deopbap (Bulgogi Rice Bowl)</h3>
+
+<h4>Ingredients</h4>
+<ul>
+<li>1 pound thinly sliced beef (rib eye, top sirloin, or chuck tender)</li>
+<li>2 scallions, cut into 2-inch pieces</li>
+<li>½ small onion, thinly sliced</li>
+<li>4 servings cooked rice</li>
+</ul>
+
+<h4>Marinade</h4>
+<ul>
+<li>Soy sauce</li>
+<li>Sugar</li>
+<li>Rice mirin</li>
+<li>Minced garlic</li>
+<li>Sesame oil</li>
+<li>Sesame seeds</li>
+<li>Grated Asian pear (optional)</li>
+<li>Black pepper</li>
+</ul>
+
+<p><em>Note: Some marinade measurements were unclear in the supplied
+recipe text, so they have not been guessed.</em></p>
+
+<h4>Sauce and Vegetables</h4>
+<ul>
+<li>½ cup water or anchovy, kelp, or vegetable broth</li>
+<li>1 teaspoon soy sauce</li>
+<li>1 teaspoon sugar (optional)</li>
+<li>4 ounces mushrooms, thinly sliced</li>
+<li>1 small carrot, thinly sliced</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Mix the marinade ingredients in a large bowl.</li>
+<li>Add the beef, onion, and scallions. Toss gently to coat.
+Marinate in the refrigerator for 30 minutes to 1 hour.</li>
+<li>Heat a skillet over medium-high heat. Add the meat and
+remaining marinade.</li>
+<li>Cook for about 1 minute, lowering the heat if needed to
+keep the sauce from cooking off.</li>
+<li>Add the vegetables and sauce. Stir-fry for another
+2–3 minutes, until the meat and vegetables are cooked.</li>
+<li>Serve over cooked rice.</li>
+</ol>
+</article>
+
+<!-- ITALIAN RECIPES -->
+
+<article class="recipe" data-category="italian">
+<h3>6. Pasta al Tonno</h3>
+<p class="time">Prep time: 15 minutes</p>
+
+<h4>Ingredients</h4>
+<ul>
+<li>1 pound penne pasta</li>
+<li>2 tablespoons olive oil</li>
+<li>2 cloves garlic, minced</li>
+<li>2 tablespoons fresh parsley, chopped</li>
+<li>1 can (6 oz) good-quality Italian tuna packed in oil</li>
+<li>Salt and pepper, to taste</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Bring a large pot of generously salted water to a boil.
+Add penne and cook until al dente. Reserve 1 cup of pasta
+water before draining.</li>
+<li>While the pasta cooks, heat olive oil in a large skillet
+over medium-low heat.</li>
+<li>Add garlic and cook until softened, about 1 minute.</li>
+<li>Add 1 tablespoon parsley and the drained tuna. Cook for
+2 minutes, breaking up the tuna with a wooden spoon.</li>
+<li>Add the drained penne, remaining parsley, salt, and pepper.
+Toss thoroughly. Add a splash of reserved pasta water if dry.</li>
+<li>Divide between serving plates and serve.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="italian">
+<h3>7. Gnocchi with Sausage in Vodka Sauce</h3>
+
+<h4>Ingredients</h4>
+<ul>
+<li>8 ounces bulk Italian sausage</li>
+<li>½ white onion, diced</li>
+<li>1 jar (24 ounces) vodka marinara sauce</li>
+<li>4 ounces tomato juice, or as needed</li>
+<li>½ cup shredded mozzarella cheese</li>
+<li>½ cup fresh spinach</li>
+<li>17½ ounces potato gnocchi</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Heat a large skillet over medium-high heat. Cook and stir
+the sausage and onion until browned and crumbly, about
+5–7 minutes.</li>
+<li>Stir in the vodka marinara sauce and enough tomato juice
+to reach the desired consistency. Add mozzarella and spinach.</li>
+<li>Bring a large pot of lightly salted water to a boil.
+Cook gnocchi until they float to the top, about 2–4 minutes.
+Drain.</li>
+<li>Transfer gnocchi to a plate, cover with sauce, and serve.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="italian">
+<h3>8. Pasta Pomodoro</h3>
+<p class="time">Cook time: 15–20 minutes</p>
+
+<h4>Ingredients</h4>
+<ul>
+<li>1 jar (about 24 oz) home-canned tomatoes, or 1 can (28 oz) whole San Marzano tomatoes</li>
+<li>3 tablespoons extra virgin olive oil</li>
+<li>1 medium yellow onion, finely chopped</li>
+<li>1 pound bucatini or spaghetti</li>
+<li>Salt and freshly ground black pepper, to taste</li>
+<li>A handful of fresh basil leaves, torn</li>
+<li>Grated Parmigiano or Pecorino, optional</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Heat olive oil in a large saucepan over medium heat.
+Add onion and cook until soft and translucent, about 5 minutes.</li>
+<li>If using whole canned tomatoes, crush them by hand or use
+a food mill. Add tomatoes and their juices to the pan.</li>
+<li>Add a little water to the empty can or jar, swirl, and
+pour it into the pan.</li>
+<li>Season with salt and black pepper. Cook for 15–20 minutes,
+until the sauce thickens. Stir in basil at the end.</li>
+<li>Meanwhile, bring a large pot of water to a boil. Add
+1 tablespoon salt and the pasta. Cook until al dente.</li>
+<li>Drain pasta and toss with the sauce. Serve with extra
+sauce and grated cheese, if desired.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="italian">
+<h3>9. Pasta alla Trapanese (Sicilian Tomato Pesto)</h3>
+
+<h4>Ingredients</h4>
+<ul>
+<li>400 g pasta</li>
+<li>300 g fresh tomatoes, chopped</li>
+<li>½ cup almonds</li>
+<li>2 cloves garlic</li>
+<li>½ cup fresh basil leaves</li>
+<li>½ cup extra virgin olive oil</li>
+<li>½ cup grated Parmesan cheese</li>
+<li>1 teaspoon salt</li>
+<li>½ teaspoon black pepper</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Bring a large pot of salted water to a boil. Cook pasta
+until al dente, then drain and set aside.</li>
+<li>Blend tomatoes, almonds, garlic, basil, and olive oil
+until smooth but slightly chunky.</li>
+<li>Season with salt and black pepper. Add Parmesan and mix well.</li>
+<li>Place cooked pasta in a large bowl and pour the sauce over it.</li>
+<li>Toss until the pasta is evenly coated.</li>
+<li>Serve immediately with extra Parmesan and fresh basil,
+if desired.</li>
+</ol>
+</article>
+
+<article class="recipe" data-category="italian">
+<h3>10. Classic Italian Pastina Soup</h3>
+<p class="time">Prep time: 15 minutes | Serves: 4</p>
+
+<h4>Ingredients</h4>
+<ul>
+<li>6 cups chicken broth</li>
+<li>1 cup pastina pasta</li>
+<li>1 medium carrot, finely diced</li>
+<li>1 celery stalk, finely chopped</li>
+<li>½ medium onion, finely chopped</li>
+<li>½ cup grated Parmesan cheese</li>
+<li>1 tablespoon olive oil</li>
+<li>½ teaspoon salt</li>
+<li>¼ teaspoon black pepper</li>
+</ul>
+
+<h4>Procedure</h4>
+<ol>
+<li>Heat olive oil in a large pot over medium heat. Add onion,
+carrot, and celery. Cook for about 5 minutes until softened.</li>
+<li>Pour in chicken broth and bring to a gentle boil.</li>
+<li>Add pastina and cook according to package instructions,
+usually 5–8 minutes, until tender.</li>
+<li>Season with salt and black pepper. Adjust to taste.</li>
+<li>Turn off the heat and stir in Parmesan until melted
+and well combined.</li>
+<li>Ladle into bowls and serve warm with extra Parmesan,
+if desired.</li>
+</ol>
+</article>
+
+</section>
+</main>
+
+<footer>
+<p>My Little Recipe Book</p>
+<p>Made with love for Korean and Italian food.</p>
+<p>
+Contact:
+<a href="mailto:vincechoi89@gmail.com">
+vincechoi89@gmail.com
+</a>
+</p>
+</footer>
+
+<script>
+function filterRecipes(category, button) {
+  const recipes = document.querySelectorAll(".recipe");
+  const buttons = document.querySelectorAll(".filters button");
+
+  buttons.forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active");
+
+  recipes.forEach(recipe => {
+    if (category === "all" ||
+        recipe.dataset.category === category) {
+      recipe.style.display = "block";
+    } else {
+      recipe.style.display = "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
